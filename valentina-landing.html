@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dra. Anais Avalos | Medicina Veterinaria Especializada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --deep:        #1A3D3A;
+      --forest:      #2BADA6;
+      --sage:        #3DBFB8;
+      --pastel:      #7DD6D1;
+      --pastel-mid:  #A8E4E1;
+      --light-mint:  #E4F7F6;
+      --pale-mint:   #F2FAFA;
+      --white:       #FFFFFF;
+      --off-white:   #F7FAFA;
+      --text:        #1A2A2A;
+      --mid:         #4A5A5A;
+      --muted:       #8AACAB;
+      --border:      #B8E0DE;
+      --border-pale: #D8F0EE;
+      --gold:        #B8975A;
+      --gold-light:  #D4B07A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-pale);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--deep);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-brand span { color: var(--sage); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      color: var(--mid);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--forest); }
+
+    .nav-cta {
+      background: var(--forest) !important;
+      color: var(--white) !important;
+      padding: 0.45rem 1.3rem;
+      border-radius: 100px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--deep) !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: var(--off-white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 66px 5% 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-blob-1 {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(163,203,181,0.28) 0%, transparent 70%);
+      top: -80px; right: -60px;
+    }
+
+    .hero-blob-2 {
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(163,203,181,0.18) 0%, transparent 70%);
+      bottom: 40px; left: 10%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding-right: 4rem;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 26px; height: 1.5px;
+      background: var(--pastel);
+      border-radius: 2px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      font-weight: 500;
+      color: var(--deep);
+      line-height: 1.15;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--sage);
+    }
+
+    .hero-sub {
+      font-size: 0.97rem;
+      color: var(--mid);
+      max-width: 440px;
+      margin-bottom: 2.4rem;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      border-radius: 100px;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: var(--deep); transform: translateY(-1px); }
+
+    .btn-outline {
+      border: 1.5px solid var(--border);
+      color: var(--deep);
+      padding: 0.85rem 2rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      border-radius: 100px;
+      transition: border-color 0.2s, background 0.2s;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--pastel);
+      background: var(--light-mint);
+    }
+
+    .hero-visual {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1.2rem;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .hero-photo-frame::before {
+      content: '';
+      position: absolute;
+      top: -14px; right: -14px;
+      width: 100%; height: 100%;
+      border: 1.5px solid var(--pastel-mid);
+      border-radius: 12px;
+      z-index: 0;
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-photo-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, var(--light-mint), var(--pastel-mid));
+      border-radius: 12px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sage);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 0;
+      background: var(--white);
+      border: 1px solid var(--border-pale);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 360px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(42,74,56,0.06);
+    }
+
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 1.2rem 0.8rem;
+      border-right: 1px solid var(--border-pale);
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--forest);
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.64rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+      display: block;
+    }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 5.5rem 5%; }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.9rem;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      display: block;
+      width: 22px; height: 1.5px;
+      background: var(--pastel);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 3vw, 2.8rem);
+      font-weight: 500;
+      color: var(--deep);
+      line-height: 1.2;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-title em { font-style: italic; color: var(--sage); }
+
+    .section-lead {
+      font-size: 0.97rem;
+      color: var(--mid);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+
+    /* ─── SOBRE MÍ ─── */
+    #sobre-mi { background: var(--white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    .about-timeline {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 1.4rem;
+      padding-bottom: 1.8rem;
+      position: relative;
+    }
+
+    .timeline-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 37px; top: 26px; bottom: 0;
+      width: 1px;
+      background: var(--border-pale);
+    }
+
+    .timeline-year {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--pastel);
+      letter-spacing: 0.05em;
+      text-align: right;
+      padding-top: 2px;
+      position: relative;
+    }
+
+    .timeline-year::after {
+      content: '';
+      position: absolute;
+      right: -18px; top: 6px;
+      width: 8px; height: 8px;
+      background: var(--pastel);
+      border-radius: 50%;
+      border: 2px solid var(--white);
+      outline: 1px solid var(--border);
+    }
+
+    .timeline-content h4 {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--deep);
+      margin-bottom: 0.15rem;
+    }
+
+    .timeline-content p {
+      font-size: 0.8rem;
+      color: var(--mid);
+    }
+
+    .role-badge {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      background: var(--light-mint);
+      color: var(--sage);
+      padding: 0.12rem 0.5rem;
+      border-radius: 100px;
+      margin-top: 0.3rem;
+    }
+
+    .diplomas-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 1.8rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid var(--border-pale);
+    }
+
+    .diploma-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.82rem;
+      color: var(--mid);
+    }
+
+    .diploma-item::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--pastel);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .about-text p {
+      color: var(--mid);
+      margin-bottom: 1.15rem;
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    .about-text strong { color: var(--deep); font-weight: 600; }
+
+    /* ─── SERVICIOS ─── */
+    #servicios { background: var(--off-white); }
+
+    .services-header {
+      margin-bottom: 3rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border-pale);
+      border-radius: 12px;
+      padding: 2.2rem 1.8rem;
+      transition: box-shadow 0.25s, transform 0.2s;
+    }
+
+    .service-card:hover {
+      box-shadow: 0 8px 32px rgba(42,74,56,0.09);
+      transform: translateY(-2px);
+    }
+
+    .service-icon {
+      width: 46px; height: 46px;
+      background: var(--light-mint);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      font-size: 1.3rem;
+    }
+
+    .service-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--deep);
+      margin-bottom: 0.7rem;
+    }
+
+    .service-card p {
+      font-size: 0.84rem;
+      color: var(--mid);
+      line-height: 1.72;
+      margin-bottom: 1.2rem;
+    }
+
+    .service-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .tag {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      background: var(--light-mint);
+      color: var(--sage);
+      padding: 0.18rem 0.55rem;
+      border-radius: 100px;
+    }
+
+    .service-card.featured {
+      background: var(--forest);
+      border-color: var(--forest);
+    }
+
+    .service-card.featured h3 { color: var(--white); }
+    .service-card.featured p { color: rgba(255,255,255,0.75); }
+    .service-card.featured .service-icon { background: rgba(255,255,255,0.15); }
+    .service-card.featured .tag { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9); }
+
+    /* ─── ESPECIALIDADES — CARRUSEL ─── */
+    #especialidades { background: var(--white); overflow: hidden; }
+
+    .spec-carousel-wrapper {
+      position: relative;
+      margin-top: 2.8rem;
+    }
+
+    .spec-scroll-hint {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.2rem;
+    }
+
+    .spec-scroll-hint svg {
+      animation: nudge 2s ease-in-out infinite;
+    }
+
+    @keyframes nudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(6px); }
+    }
+
+    .spec-carousel-viewport {
+      overflow: hidden;
+    }
+
+    .spec-carousel-inner {
+      display: flex;
+      gap: 1.2rem;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+
+    .spec-card {
+      background: var(--off-white);
+      border: 1px solid var(--border-pale);
+      border-radius: 12px;
+      padding: 2rem 1.6rem;
+      flex: 0 0 calc(33.333% - 0.85rem);
+      min-width: 220px;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .spec-card:hover {
+      border-color: var(--pastel);
+      box-shadow: 0 6px 24px rgba(42,74,56,0.08);
+    }
+
+    .spec-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 500;
+      color: var(--pastel-mid);
+      line-height: 1;
+      margin-bottom: 0.6rem;
+    }
+
+    .spec-card h4 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--deep);
+      margin-bottom: 0.55rem;
+    }
+
+    .spec-card p {
+      font-size: 0.78rem;
+      color: var(--mid);
+      line-height: 1.65;
+    }
+
+    .spec-dots {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      justify-content: center;
+    }
+
+    .spec-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      border: none;
+    }
+
+    .spec-dot.active {
+      background: var(--sage);
+      transform: scale(1.15);
+    }
+
+    /* ─── CÓMO FUNCIONA ─── */
+    #como-funciona { background: var(--light-mint); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+      margin-top: 3rem;
+      position: relative;
+    }
+
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 10%; right: 10%;
+      height: 1px;
+      background: var(--border);
+      z-index: 0;
+    }
+
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-num {
+      width: 56px; height: 56px;
+      background: var(--white);
+      border: 2px solid var(--pastel);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin-bottom: 1rem;
+      flex-shrink: 0;
+    }
+
+    .step-item h4 {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--deep);
+      margin-bottom: 0.4rem;
+    }
+
+    .step-item p {
+      font-size: 0.75rem;
+      color: var(--mid);
+      line-height: 1.6;
+    }
+
+    .como-cta {
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    /* ─── TELEMEDICINA INFO ─── */
+    #telemedicina { background: var(--off-white); }
+
+    .tele-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    .tele-card {
+      background: var(--forest);
+      border-radius: 16px;
+      padding: 2.8rem;
+      color: var(--white);
+    }
+
+    .tele-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+    }
+
+    .tele-card p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.75;
+      margin-bottom: 1.8rem;
+    }
+
+    .tele-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .tele-list li {
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.85);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .tele-list li::before {
+      content: '→';
+      color: var(--pastel);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .tele-contact-btn {
+      display: inline-block;
+      margin-top: 2rem;
+      background: var(--white);
+      color: var(--forest);
+      padding: 0.8rem 1.8rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      border-radius: 100px;
+      transition: background 0.2s;
+    }
+
+    .tele-contact-btn:hover { background: var(--light-mint); }
+
+    .tele-text p {
+      color: var(--mid);
+      font-size: 0.93rem;
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+
+    .tele-text strong { color: var(--deep); }
+
+    .tele-regions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .region-tag {
+      font-size: 0.72rem;
+      background: var(--light-mint);
+      color: var(--forest);
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      font-weight: 500;
+    }
+
+    /* ─── PROCEDIMIENTOS MODAL BUTTON ─── */
+    .proc-section {
+      background: var(--white);
+      padding: 4rem 5%;
+      text-align: center;
+      border-top: 1px solid var(--border-pale);
+    }
+
+    .proc-section p {
+      font-size: 0.95rem;
+      color: var(--mid);
+      max-width: 480px;
+      margin: 0 auto 2rem;
+      line-height: 1.75;
+    }
+
+    .btn-proc {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      color: var(--deep);
+      padding: 0.9rem 2.2rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      border-radius: 100px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-proc:hover {
+      border-color: var(--pastel);
+      background: var(--light-mint);
+    }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2.5rem;
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.2rem; right: 1.4rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--muted);
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover { color: var(--deep); }
+
+    .modal-box h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--deep);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-box .modal-lead {
+      font-size: 0.88rem;
+      color: var(--mid);
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .proc-modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .proc-modal-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      background: var(--off-white);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      font-size: 0.83rem;
+      color: var(--mid);
+      line-height: 1.4;
+    }
+
+    .proc-bullet {
+      width: 7px; height: 7px;
+      background: var(--pastel);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    /* ─── CONTACTO ─── */
+    #contacto {
+      background: var(--forest);
+      color: var(--white);
+      text-align: center;
+      padding: 6.5rem 5%;
+    }
+
+    #contacto .section-eyebrow { color: var(--pastel); justify-content: center; }
+    #contacto .section-eyebrow::before { background: var(--pastel); }
+    #contacto .section-title { color: var(--white); }
+    #contacto .section-lead { color: rgba(255,255,255,0.72); margin: 0 auto 2.5rem; }
+
+    .divider-line {
+      width: 48px; height: 1.5px;
+      background: var(--pastel-mid);
+      margin: 0 auto 2rem;
+      border-radius: 2px;
+    }
+
+    .contact-options {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .contact-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.85rem 1.6rem;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      color: var(--white);
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .contact-chip:hover {
+      background: rgba(255,255,255,0.18);
+      border-color: rgba(255,255,255,0.4);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--deep);
+      padding: 1.8rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .footer-brand span { color: var(--pastel); }
+
+    .footer-note {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── WHATSAPP FLOATING ─── */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 300;
+      width: 58px; height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 28px rgba(37,211,102,0.55);
+    }
+
+    .whatsapp-float svg {
+      width: 30px; height: 30px;
+      fill: white;
+    }
+
+    /* ─── HAMBURGER ─── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      z-index: 210;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--deep);
+      border-radius: 2px;
+      transition: transform 0.25s, opacity 0.2s;
+    }
+
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ─── MOBILE MENU ─── */
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      inset: 0;
+      top: 66px;
+      background: var(--white);
+      z-index: 190;
+      flex-direction: column;
+      padding: 1.5rem 5% 3rem;
+      border-top: 1px solid var(--border-pale);
+      overflow-y: auto;
+    }
+
+    .nav-mobile.open { display: flex; }
+
+    .nav-mobile ul {
+      list-style: none;
+      flex-direction: column;
+      gap: 0;
+      display: flex;
+      margin-bottom: 2rem;
+    }
+
+    .nav-mobile ul li {
+      border-bottom: 1px solid var(--border-pale);
+    }
+
+    .nav-mobile ul a {
+      display: block;
+      padding: 1.1rem 0;
+      font-size: 1.1rem;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--deep);
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-mobile ul a:hover { color: var(--forest); }
+
+    .nav-mobile .mobile-cta {
+      background: var(--forest);
+      color: var(--white) !important;
+      padding: 1rem 2rem;
+      border-radius: 100px;
+      text-align: center;
+      font-weight: 600 !important;
+      margin-top: 1.5rem;
+      display: block;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 960px) {
+      .nav-hamburger { display: flex; }
+      nav ul { display: none; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 90px;
+        padding-bottom: 3rem;
+        gap: 2.5rem;
+        min-height: auto;
+      }
+      .hero-content { padding-right: 0; }
+      .hero-visual { align-items: center; }
+      .hero-photo-frame { max-width: 280px; }
+      .hero-stats { max-width: 100%; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .tele-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .services-grid { grid-template-columns: 1fr; gap: 1rem; }
+
+      .steps-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+      .steps-grid::before { display: none; }
+
+      section { padding: 4rem 5%; }
+      .proc-section { padding: 3rem 5%; }
+
+      .contact-options { flex-direction: column; align-items: center; }
+      .contact-chip { width: 100%; max-width: 340px; justify-content: center; }
+
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 3rem 5%; }
+      .proc-section { padding: 2.5rem 5%; }
+
+      .hero { padding-top: 80px; gap: 2rem; }
+      .hero h1 { font-size: 2rem; }
+      .hero-photo-frame { max-width: 220px; }
+
+      .spec-card { flex: 0 0 82%; }
+
+      .steps-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+
+      .tele-card { padding: 1.8rem; }
+
+      .modal-box { padding: 1.5rem; }
+      .proc-modal-grid { grid-template-columns: 1fr; }
+
+      .whatsapp-float { bottom: 18px; right: 18px; width: 52px; height: 52px; }
+      .whatsapp-float svg { width: 26px; height: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-brand">Dra. Anais <span>Avalos</span></div>
+    <ul>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#especialidades">Especialidades</a></li>
+      <li><a href="#como-funciona">¿Cómo funciona?</a></li>
+      <li><a href="#contacto" class="nav-cta">Contactar</a></li>
+    </ul>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="nav-mobile" id="navMobile">
+    <ul>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#especialidades">Especialidades</a></li>
+      <li><a href="#como-funciona">¿Cómo funciona?</a></li>
+      <li><a href="valentina-procedimientos.html">Procedimientos</a></li>
+    </ul>
+    <a href="#contacto" class="mobile-cta">Contactar</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">Medicina Veterinaria Especializada</div>
+      <h1>
+        Consulta de especialidad<br>
+        de <em>Endocrino</em><br>
+        y otras ramas.
+      </h1>
+      <p class="hero-sub">
+        Médico Veterinaria Senior con 8 años de experiencia clínica. Especialista en endocrinología veterinaria, medicina interna y manejo de paciente crítico. Interconsultas por telemedicina para todo Chile.
+      </p>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn-primary">Solicitar interconsulta</a>
+        <a href="#servicios" class="btn-outline">Ver servicios</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-photo-frame">
+        <!-- Reemplazar con <img src="valentina-foto.jpg" alt="Dra. Anais Avalos" /> -->
+        <div class="hero-photo-placeholder">[ Foto profesional ]</div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">8+</span>
+          <span class="stat-label">Años clínicos</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Posgrados</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">🌐</span>
+          <span class="stat-label">Todo Chile</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre-mi">
+    <div class="section-eyebrow">Trayectoria</div>
+    <div class="section-title">Ocho años de evolución<br><em>clínica constante</em></div>
+
+    <div class="about-grid">
+      <div class="about-timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">2024–hoy</div>
+          <div class="timeline-content">
+            <h4>Veterinaria El Rodeo</h4>
+            <p>Médico Senior · Santiago</p>
+            <span class="role-badge">Senior</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2022–2023</div>
+          <div class="timeline-content">
+            <h4>Instituto Neurológico Vet.</h4>
+            <p>Jefe de Turno · Santiago</p>
+            <span class="role-badge">Liderazgo</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2020–2022</div>
+          <div class="timeline-content">
+            <h4>Hospital Veterinario Santiago</h4>
+            <p>Médico Veterinario · Alta complejidad</p>
+            <span class="role-badge">Alta complejidad</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2018–2020</div>
+          <div class="timeline-content">
+            <h4>Clínica San Martín / CDT</h4>
+            <p>Médico Veterinario</p>
+            <span class="role-badge">Junior</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2018</div>
+          <div class="timeline-content">
+            <h4>Universidad Santo Tomás</h4>
+            <p>Título con Distinción Máxima</p>
+            <span class="role-badge">Distinción Máxima</span>
+          </div>
+        </div>
+        <div class="diplomas-row">
+          <div class="diploma-item">Diplomado en Endocrinología · VECME 2024</div>
+          <div class="diploma-item">Diplomado en Urgencias y Anestesia · HVS 2021</div>
+          <div class="diploma-item">Diplomado en Medicina Interna · HVS 2019</div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <p>
+          Soy Médico Veterinaria dedicada a la <strong>atención de animales menores</strong>, con foco en medicina interna, urgencias de alta complejidad y endocrinología veterinaria. Mi trayectoria comenzó en urgencias hospitalarias y fue creciendo en responsabilidad: de Médica Junior a Jefa de Turno, y hoy como <strong>Médica Senior</strong> en un centro de alta complejidad en Santiago.
+        </p>
+        <p>
+          Con <strong>tres posgrados</strong>, más de ocho años de práctica clínica y experiencia en hospitales de referencia nacional, ofrezco también <strong>interconsultas de especialidad por telemedicina</strong> para médicos veterinarios y tutores en regiones de Chile donde el acceso a especialistas es limitado.
+        </p>
+        <p>
+          Me mueve la convicción de que la medicina veterinaria de alta calidad debe poder llegar a cualquier lugar del país. <strong>La especialidad no debería depender de la región donde vives.</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="services-header">
+      <div class="section-eyebrow">Lo que ofrezco</div>
+      <div class="section-title">Servicios <em>disponibles</em></div>
+      <p class="section-lead">Telemedicina en todo Chile</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card featured">
+        <div class="service-icon">🔬</div>
+        <h3>Interconsultas de Especialidad</h3>
+        <p>Segunda opinión diagnóstica y orientación terapéutica en endocrinología y medicina interna, para médicos veterinarios que necesitan respaldo especializado.</p>
+        <div class="service-tag-list">
+          <span class="tag">Endocrinología</span>
+          <span class="tag">Medicina Interna</span>
+          <span class="tag">Nefrología</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Telemedicina para Regiones</h3>
+        <p>Interpretación de exámenes complementarios sin necesidad de presencia física. Laboratorio, ecografía, electrocardiograma y más, interpretados por una especialista.</p>
+        <div class="service-tag-list">
+          <span class="tag">Remoto</span>
+          <span class="tag">Todo Chile</span>
+          <span class="tag">Exámenes</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🏥</div>
+        <h3>Consulta Presencial</h3>
+        <p>Consulta presencial sujeto a comunas. Atención directa de especialidad en Región Metropolitana para casos que requieran evaluación clínica presencial o procedimientos invasivos. Consultar disponibilidad y comunas.</p>
+        <div class="service-tag-list">
+          <span class="tag">RM</span>
+          <span class="tag">Sujeto a comunas</span>
+          <span class="tag">Consultar disponibilidad</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESPECIALIDADES — CARRUSEL -->
+  <section id="especialidades">
+    <div class="section-eyebrow">Áreas de expertise</div>
+    <div class="section-title">Especialidades que <em>tratamos</em></div>
+    <p class="section-lead">
+      Áreas donde la interpretación experta de exámenes puede realizarse de forma remota, sin que tu mascota tenga que viajar.
+    </p>
+
+    <div class="spec-carousel-wrapper">
+      <div class="spec-scroll-hint">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="#8A8A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Deslizá para ver más especialidades
+      </div>
+
+      <div class="spec-carousel-viewport">
+        <div class="spec-carousel-inner" id="specCarousel">
+          <div class="spec-card">
+            <div class="spec-number">01</div>
+            <h4>Endocrinología</h4>
+            <p>Diabetes mellitus, hipotiroidismo, hiperadrenocorticismo (Cushing), hipoadrenocorticismo (Addison), feocromocitoma y trastornos hormonales.</p>
+          </div>
+          <div class="spec-card">
+            <div class="spec-number">02</div>
+            <h4>Nefrología</h4>
+            <p>Enfermedad renal crónica, insuficiencia renal aguda, descompensaciones, interpretación de perfiles renales y urianálisis completo.</p>
+          </div>
+          <div class="spec-card">
+            <div class="spec-number">03</div>
+            <h4>Oncología de Soporte</h4>
+            <p>Orientación en manejo de pacientes oncológicos con exámenes disponibles para toma de decisiones clínicas y apoyo terapéutico.</p>
+          </div>
+          <div class="spec-card">
+            <div class="spec-number">04</div>
+            <h4>Dermatología</h4>
+            <p>Interconsultas en casos dérmicos que pueden resolverse con análisis de imágenes y contexto clínico aportado por el médico tratante.</p>
+          </div>
+          <div class="spec-card">
+            <div class="spec-number">05</div>
+            <h4>Nutriología</h4>
+            <p>Evaluación y orientación en planes nutricionales para pacientes con patologías crónicas, obesidad, enfermedades renales o endocrinas.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="spec-dots" id="specDots">
+        <button class="spec-dot active" data-index="0"></button>
+        <button class="spec-dot" data-index="1"></button>
+        <button class="spec-dot" data-index="2"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="como-funciona">
+    <div class="section-eyebrow">Proceso</div>
+    <div class="section-title">¿Cómo <em>funciona</em>?</div>
+    <p class="section-lead">
+      La interconsulta por telemedicina es simple, rápida y no requiere que el paciente se desplace.
+    </p>
+
+    <div class="steps-grid">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <h4>Contacto inicial</h4>
+        <p>El médico veterinario o el tutor del paciente envía la historia clínica del caso por WhatsApp o email.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <h4>Envío de exámenes</h4>
+        <p>Se comparten los estudios complementarios: laboratorio, ecografía, ECG o imágenes diagnósticas.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <h4>Interpretación experta</h4>
+        <p>Análisis especializado de los resultados con diagnóstico diferencial y orientación terapéutica.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <h4>Informe escrito</h4>
+        <p>Entrega de interconsulta por escrito con conclusiones y recomendaciones concretas.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <h4>Seguimiento</h4>
+        <p>Posibilidad de seguimiento evolutivo del caso con consultas de control por la misma vía.</p>
+      </div>
+    </div>
+
+    <div class="como-cta">
+      <a href="https://wa.me/56998456751" class="btn-primary">Iniciar interconsulta por WhatsApp →</a>
+    </div>
+  </section>
+
+  <!-- TELEMEDICINA INFO -->
+  <section id="telemedicina">
+    <div class="section-eyebrow">Alcance nacional</div>
+    <div class="section-title">Especialidad para <em>todo Chile</em></div>
+
+    <div class="tele-grid">
+      <div class="tele-card">
+        <h3>¿Para quién es este servicio?</h3>
+        <p>
+          La telemedicina veterinaria es la solución cuando el paciente está en una región donde los especialistas son escasos y lo que se necesita es interpretar exámenes, no evaluar presencialmente al animal.
+        </p>
+        <ul class="tele-list">
+          <li>Médicos veterinarios que necesitan respaldo especializado</li>
+          <li>Clínicas en regiones que quieren acceso a especialistas</li>
+          <li>Tutores que buscan una segunda opinión diagnóstica</li>
+          <li>Casos donde ya existen exámenes para interpretar</li>
+          <li>Endocrinología, nefrología, oncología o dermatología</li>
+        </ul>
+        <a href="#contacto" class="tele-contact-btn">Solicitar interconsulta →</a>
+      </div>
+
+      <div class="tele-text">
+        <p>
+          Las especialidades veterinarias están <strong>concentradas en Santiago y grandes ciudades</strong>. Un tutor en Coyhaique, Punta Arenas, Antofagasta o Valdivia no debería tener que viajar cientos de kilómetros para obtener una opinión especializada.
+        </p>
+        <p>
+          Muchas patologías endocrinas, renales o de medicina interna pueden <strong>manejarse de forma remota</strong> a partir de exámenes de laboratorio, ecografía y la historia clínica del médico tratante — sin necesidad de que el paciente esté presente.
+        </p>
+        <p>
+          Esta modalidad también permite al <strong>médico veterinario general</strong> contar con el respaldo de una especialista para sus casos más complejos, sin derivar al paciente y sin que el tutor incurra en mayores costos.
+        </p>
+        <div class="tele-regions">
+          <span class="region-tag">Región Metropolitana</span>
+          <span class="region-tag">Valparaíso</span>
+          <span class="region-tag">Biobío</span>
+          <span class="region-tag">Araucanía</span>
+          <span class="region-tag">Los Lagos</span>
+          <span class="region-tag">Magallanes</span>
+          <span class="region-tag">+ todas las regiones</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCEDIMIENTOS — BOTÓN A PÁGINA SEPARADA -->
+  <div class="proc-section">
+    <div class="section-eyebrow" style="justify-content:center;">Capacidades clínicas</div>
+    <div class="section-title" style="text-align:center;">Procedimientos de <em>alta complejidad</em></div>
+    <p>
+      8 años en hospitales veterinarios de referencia nacional. Capacitada para procedimientos que van más allá de la clínica general, ejecutados en contexto presencial o de urgencia.
+    </p>
+    <a href="valentina-procedimientos.html" class="btn-proc">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Ver procedimientos avanzados
+    </a>
+  </div>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="section-eyebrow">Hablemos</div>
+    <div class="section-title">¿Tenés un caso<br>para <em>interconsultar</em>?</div>
+    <p class="section-lead">
+      Disponible para médicos veterinarios y tutores que necesiten orientación especializada, segunda opinión diagnóstica o consulta remota.
+    </p>
+
+    <div class="divider-line"></div>
+
+    <div class="contact-options">
+      <a href="https://wa.me/56998456751" class="contact-chip">
+        📱 WhatsApp +56998456751
+      </a>
+      <a href="mailto:Valentinaanais.a@gmail.com" class="contact-chip">
+        ✉️ Valentinaanais.a@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/valentina-avalos-veterinaria" class="contact-chip">
+        💼 LinkedIn
+      </a>
+    </div>
+
+    <p style="font-size:0.8rem; color:rgba(255,255,255,0.4); letter-spacing:0.06em;">
+      Santiago, Chile · Telemedicina disponible para todas las regiones
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">Dra. Anais <span>Avalos</span></div>
+    <div class="footer-note">Médico Veterinario Senior · Especialista en Endocrinología · © 2025</div>
+  </footer>
+
+  <!-- WHATSAPP FLOTANTE -->
+  <a href="https://wa.me/56998456751" class="whatsapp-float" target="_blank" rel="noopener" title="Contactar por WhatsApp">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16.002 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.352.638 4.561 1.749 6.463L2.667 29.333l7.09-1.714A13.28 13.28 0 0 0 16.002 29.333c7.364 0 13.331-5.969 13.331-13.333S23.366 2.667 16.002 2.667zm0 24.267a11.007 11.007 0 0 1-5.62-1.541l-.404-.239-4.196 1.014 1.056-3.988-.264-.417A10.937 10.937 0 0 1 5.002 16c0-6.065 4.935-11 11-11s11 4.935 11 11-4.936 11-11 11zm6.033-8.196c-.33-.165-1.953-.963-2.256-1.073-.303-.11-.523-.165-.743.165-.22.33-.852 1.073-1.044 1.293-.193.22-.385.247-.715.082-.33-.165-1.393-.513-2.653-1.636-.98-.874-1.641-1.952-1.834-2.282-.193-.33-.02-.508.145-.673.149-.148.33-.385.495-.578.165-.193.22-.33.33-.55.11-.22.055-.413-.027-.578-.083-.165-.743-1.793-1.018-2.455-.268-.644-.54-.557-.743-.568l-.633-.011a1.213 1.213 0 0 0-.88.413c-.303.33-1.155 1.128-1.155 2.75s1.183 3.191 1.348 3.411c.165.22 2.327 3.554 5.64 4.983.788.34 1.403.543 1.882.696.79.252 1.509.216 2.077.131.634-.094 1.953-.799 2.229-1.569.275-.77.275-1.43.192-1.569-.082-.138-.302-.22-.632-.385z"/>
+    </svg>
+  </a>
+
+  <script>
+    // ─── HAMBURGER MENU ───
+    const hamburger = document.getElementById('navHamburger');
+    const mobileMenu = document.getElementById('navMobile');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ─── CARRUSEL ESPECIALIDADES ───
+    const carousel = document.getElementById('specCarousel');
+    const dots = document.querySelectorAll('.spec-dot');
+    const cards = carousel.querySelectorAll('.spec-card');
+    let current = 0;
+
+    function visibleCount() {
+      return window.innerWidth <= 600 ? 1 : 3;
+    }
+
+    function getTotal() {
+      return Math.max(1, cards.length - visibleCount() + 1);
+    }
+
+    function getCardWidth() {
+      if (!cards[0]) return 0;
+      const gap = parseFloat(getComputedStyle(carousel).gap) || 19;
+      return cards[0].offsetWidth + gap;
+    }
+
+    function goTo(index) {
+      const total = getTotal();
+      current = Math.max(0, Math.min(index, total - 1));
+      carousel.style.transform = `translateX(-${current * getCardWidth()}px)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => goTo(parseInt(dot.dataset.index)));
+    });
+
+    let autoPlay = setInterval(() => goTo((current + 1) % getTotal()), 4000);
+
+    carousel.addEventListener('mouseenter', () => clearInterval(autoPlay));
+    carousel.addEventListener('mouseleave', () => {
+      autoPlay = setInterval(() => goTo((current + 1) % getTotal()), 4000);
+    });
+
+    // Touch swipe support
+    let touchStartX = 0;
+    carousel.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    carousel.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) goTo(diff > 0 ? current + 1 : current - 1);
+    });
+
+    window.addEventListener('resize', () => goTo(0));
+  </script>
+
+</body>
+</html>

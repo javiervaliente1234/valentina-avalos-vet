@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Procedimientos | Dra. Anais Avalos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --deep:        #1A3D3A;
+      --forest:      #2BADA6;
+      --sage:        #3DBFB8;
+      --pastel:      #7DD6D1;
+      --pastel-mid:  #A8E4E1;
+      --light-mint:  #E4F7F6;
+      --pale-mint:   #F2FAFA;
+      --white:       #FFFFFF;
+      --off-white:   #F7FAFA;
+      --text:        #1A2A2A;
+      --mid:         #4A5A5A;
+      --muted:       #8AACAB;
+      --border:      #B8E0DE;
+      --border-pale: #D8F0EE;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-pale);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--deep);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+
+    .nav-brand span { color: var(--sage); }
+
+    .nav-back {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--mid);
+      font-size: 0.82rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-back:hover { color: var(--forest); }
+
+    .nav-back svg { width: 16px; height: 16px; }
+
+    /* ─── PAGE HEADER ─── */
+    .page-header {
+      background: var(--off-white);
+      padding: 120px 5% 5rem;
+      border-bottom: 1px solid var(--border-pale);
+    }
+
+    .page-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.9rem;
+    }
+
+    .page-eyebrow::before {
+      content: '';
+      display: block;
+      width: 22px; height: 1.5px;
+      background: var(--pastel);
+      border-radius: 2px;
+    }
+
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 500;
+      color: var(--deep);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      max-width: 700px;
+    }
+
+    .page-title em { font-style: italic; color: var(--sage); }
+
+    .page-lead {
+      font-size: 1rem;
+      color: var(--mid);
+      max-width: 620px;
+      line-height: 1.8;
+    }
+
+    /* ─── CONTENT ─── */
+    .content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 5%;
+    }
+
+    .context-note {
+      background: var(--light-mint);
+      border-left: 3px solid var(--sage);
+      border-radius: 0 8px 8px 0;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 3.5rem;
+      font-size: 0.88rem;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    .context-note strong { color: var(--deep); }
+
+    /* ─── PROC GRID ─── */
+    .proc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .proc-card {
+      background: var(--off-white);
+      border: 1px solid var(--border-pale);
+      border-radius: 12px;
+      padding: 1.8rem 1.6rem;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+
+    .proc-card:hover {
+      border-color: var(--pastel);
+      box-shadow: 0 6px 24px rgba(43,173,166,0.1);
+      transform: translateY(-2px);
+    }
+
+    .proc-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--pastel-mid);
+      line-height: 1;
+      margin-bottom: 0.7rem;
+    }
+
+    .proc-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--deep);
+      margin-bottom: 0.5rem;
+    }
+
+    .proc-card p {
+      font-size: 0.8rem;
+      color: var(--mid);
+      line-height: 1.65;
+    }
+
+    /* ─── CTA ─── */
+    .page-cta {
+      background: var(--forest);
+      border-radius: 16px;
+      padding: 3rem;
+      text-align: center;
+      margin-top: 4rem;
+    }
+
+    .page-cta h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 0.7rem;
+    }
+
+    .page-cta p {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.92rem;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--forest);
+      padding: 0.9rem 2rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      border-radius: 100px;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--light-mint); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--deep);
+      padding: 1.8rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .footer-brand span { color: var(--pastel); }
+
+    .footer-note {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── WHATSAPP ─── */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 300;
+      width: 58px; height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+
+    .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.55); }
+    .whatsapp-float svg { width: 30px; height: 30px; fill: white; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .proc-grid { grid-template-columns: 1fr 1fr; }
+      .page-cta { padding: 2rem 1.5rem; }
+    }
+
+    @media (max-width: 500px) {
+      .proc-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="valentina-landing.html" class="nav-brand">Dra. Anais <span>Avalos</span></a>
+    <a href="valentina-landing.html" class="nav-back">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 3L5 8l5 5"/>
+      </svg>
+      Volver al inicio
+    </a>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-eyebrow">Capacidades clínicas</div>
+    <h1 class="page-title">Procedimientos de <em>alta complejidad</em></h1>
+    <p class="page-lead">
+      8 años en hospitales veterinarios de referencia nacional. Capacitada para procedimientos que van más allá de la clínica general, ejecutados en contexto de consulta presencial o urgencias hospitalarias en Santiago.
+    </p>
+  </div>
+
+  <div class="content">
+    <div class="context-note">
+      <strong>Importante:</strong> Los procedimientos listados a continuación se realizan en el contexto de <strong>consulta presencial en Santiago</strong> o dentro de guardia hospitalaria. No aplican para el servicio de telemedicina, que está orientado a interpretación de exámenes y segunda opinión diagnóstica.
+    </div>
+
+    <div class="proc-grid">
+      <div class="proc-card">
+        <div class="proc-num">01</div>
+        <h3>Pericardiocentesis</h3>
+        <p>Punción del saco pericárdico bajo sedación para drenaje de efusión pericárdica. Indicado en taponamiento cardíaco con compromiso hemodinámico.</p>
+      </div>
+      <div class="proc-card">
+        <div class="proc-num">02</div>
+        <h3>Ventilación Mecánica</h3>
+        <p>Manejo de paciente crítico en ventilación mecánica invasiva. Ajuste de parámetros, monitoreo y weaning en unidades de cuidados intensivos veterinarios.</p>
+      </div>
+      <div class="proc-card">
+        <div class="proc-num">03</div>
+        <h3>Catéter Venoso Central</h3>
+        <p>Postura de acceso venoso central para administración de fluidos, nutrición parenteral, fármacos vasoactivos y monitoreo de presión venosa central.</p>
+      </div>
+      <div class="proc-card">
+        <div class="proc-num">04</div>
+        <h3>Tubos de Esofagostomía</h3>
+        <p>Colocación de sonda de esofagostomía para nutrición enteral en pacientes que no pueden alimentarse por vía oral. Técnica mínimamente invasiva.</p>
+      </div>
+      <div class="proc-card">
+        <div class="proc-num">05</div>
+        <h3>Ecografía FAST</h3>
+        <p>Ecografía enfocada con protocolo de urgencias (Focused Assessment with Sonography for Trauma) para evaluación rápida de cavidades en paciente crítico.</p>
+      </div>
+      <div class="proc-card">
+        <div class="proc-num">06</div>
+        <h3>Gasometría Arterial y Venosa</h3>
+        <p>Toma e interpretación en tiempo real de gases en sangre arterial y venosa. Evaluación del estado ácido-base y ventilatorio del paciente.</p>
+      </div>
+      <div class="proc-card">
+        <div class="proc-num">07</div>
+        <h3>Obstrucciones Urinarias</h3>
+        <p>Desobstrucción urinaria en gatos y perros, colocación de catéter uretral, manejo del síndrome post-obstructivo y seguimiento hospitalario.</p>
+      </div>
+      <div class="proc-card">
+        <div class="proc-num">08</div>
+        <h3>Cetoacidosis Diabetogénica</h3>
+        <p>Manejo integral de la urgencia endocrinológica más crítica: corrección de acidosis, fluidoterapia, reposición de electrolitos e inicio de insulinoterapia.</p>
+      </div>
+      <div class="proc-card">
+        <div class="proc-num">09</div>
+        <h3>Hemoabdomen y Neumotórax</h3>
+        <p>Diagnóstico por ecografía FAST y manejo inicial de hemoabdomen traumático y neumotórax. Toracocentesis de urgencia cuando indicado.</p>
+      </div>
+      <div class="proc-card">
+        <div class="proc-num">10</div>
+        <h3>Paciente Renal Crítico</h3>
+        <p>Manejo del paciente con insuficiencia renal aguda o crónica descompensada: fluidoterapia controlada, monitoreo de electrolitos y ajuste de medicación.</p>
+      </div>
+      <div class="proc-card">
+        <div class="proc-num">11</div>
+        <h3>Sondas de Alimentación</h3>
+        <p>Postura de sondas nasogástricas, nasoesofágicas y de esofagostomía para soporte nutricional enteral en pacientes hospitalizados con anorexia o disfagia.</p>
+      </div>
+      <div class="proc-card">
+        <div class="proc-num">12</div>
+        <h3>Monitoreo Hemodinámico</h3>
+        <p>Seguimiento continuo de presión arterial, frecuencia cardíaca, saturación y parámetros críticos en pacientes hospitalizados de alta complejidad.</p>
+      </div>
+    </div>
+
+    <div class="page-cta">
+      <h2>¿Tenés un caso para consultar?</h2>
+      <p>Para procedimientos presenciales en Santiago o interconsultas por telemedicina en todo Chile, escribinos directamente.</p>
+      <a href="https://wa.me/56998456751" class="btn-primary">Contactar por WhatsApp →</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">Dra. Anais <span>Avalos</span></div>
+    <div class="footer-note">Médico Veterinario Senior · Especialista en Endocrinología · © 2025</div>
+  </footer>
+
+  <a href="https://wa.me/56998456751" class="whatsapp-float" target="_blank" rel="noopener" title="Contactar por WhatsApp">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16.002 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.352.638 4.561 1.749 6.463L2.667 29.333l7.09-1.714A13.28 13.28 0 0 0 16.002 29.333c7.364 0 13.331-5.969 13.331-13.333S23.366 2.667 16.002 2.667zm0 24.267a11.007 11.007 0 0 1-5.62-1.541l-.404-.239-4.196 1.014 1.056-3.988-.264-.417A10.937 10.937 0 0 1 5.002 16c0-6.065 4.935-11 11-11s11 4.935 11 11-4.936 11-11 11zm6.033-8.196c-.33-.165-1.953-.963-2.256-1.073-.303-.11-.523-.165-.743.165-.22.33-.852 1.073-1.044 1.293-.193.22-.385.247-.715.082-.33-.165-1.393-.513-2.653-1.636-.98-.874-1.641-1.952-1.834-2.282-.193-.33-.02-.508.145-.673.149-.148.33-.385.495-.578.165-.193.22-.33.33-.55.11-.22.055-.413-.027-.578-.083-.165-.743-1.793-1.018-2.455-.268-.644-.54-.557-.743-.568l-.633-.011a1.213 1.213 0 0 0-.88.413c-.303.33-1.155 1.128-1.155 2.75s1.183 3.191 1.348 3.411c.165.22 2.327 3.554 5.64 4.983.788.34 1.403.543 1.882.696.79.252 1.509.216 2.077.131.634-.094 1.953-.799 2.229-1.569.275-.77.275-1.43.192-1.569-.082-.138-.302-.22-.632-.385z"/>
+    </svg>
+  </a>
+
+</body>
+</html>
